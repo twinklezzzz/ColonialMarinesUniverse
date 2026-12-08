@@ -6,6 +6,7 @@
   name: division assignment terminal
   description: Weyland-Yutani's division assignment terminal. Division Managers check out the kit for the division they are taking charge of. One manager per division.
   components:
+  - type: CMUWithdrawalLock
   - type: Sprite
     sprite: CMU14/Structures/Vendors/assortedequipment.rsi
   - type: CMAutomatedVendor

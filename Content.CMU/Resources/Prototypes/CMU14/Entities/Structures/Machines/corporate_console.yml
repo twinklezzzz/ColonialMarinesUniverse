@@ -64,6 +64,7 @@
   description: Weyland-Yutani's corporate affairs terminal. Set transit tariff rates, manage corporate funds, and coordinate corporate third-party support. All tariff changes are announced colony-wide.
   suffix: Corporate, WY
   components:
+  - type: CMUWithdrawalLock
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
     state: terminal1_old

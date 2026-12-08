@@ -220,7 +220,9 @@ public sealed class MohawkAttachmentsTest
             weapons.MakeDropshipTarget(mark, "TEST");
             var markTerminal = entities.AddComponent<DropshipTerminalWeaponsComponent>(
                 entities.SpawnEntity(null, new EntityCoordinates(ship, 0.5f, 0.5f)));
+#pragma warning disable RA0002 // The test stands in for the fire-control boot that sets the target.
             markTerminal.Target = mark;
+#pragma warning restore RA0002
             Assert.That(weapons.TryFireWeapon(gun, strike, DropshipWeaponStrikeType.Direct, terminalComp: markTerminal), Is.True);
             // cmu edit end
             Assert.That(rounds.Rounds, Is.EqualTo(before - rounds.RoundsPerShot));

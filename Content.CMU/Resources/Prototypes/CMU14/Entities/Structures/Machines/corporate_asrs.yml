@@ -10,6 +10,7 @@
   description: A Weyland-Yutani corporate supply management terminal. Orders placed here are subject to the current sales tax rate.
   suffix: Corporate, ASRS
   components:
+  - type: CMUWithdrawalLock
   - type: ContainerContainer
     containers:
       board: !type:Container

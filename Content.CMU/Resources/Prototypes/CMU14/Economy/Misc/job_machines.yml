@@ -410,6 +410,7 @@
   name: Corporate Department Console
   description: Manages employees, salaries, and announcements for the Corporate department.
   components:
+  - type: CMUWithdrawalLock
   - type: DepartmentConsole
     departmentName: Corporate
     departmentId: AU14DepartmentCorporate

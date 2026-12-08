@@ -60,7 +60,7 @@ cmu-contracts-call-in = Call in loan
 cmu-contracts-request-loan = Request loan
 
 cmu-contracts-section-withdrawal = Withdrawal
-cmu-contracts-withdrawal-description = The nuclear option, and there is no calling it off. After a five-minute warning WY pulls out: every loan is collected in full on the spot, even into debt, work orders and rent end, WY stops taking the tariff, and the colony pays 25% more and earns 25% less for the rest of the round. Needs WYC5 or above.
+cmu-contracts-withdrawal-description = The nuclear option, and there is no calling it off. After a five-minute warning WY pulls out: every loan is collected in full on the spot, even into debt, work orders and rent end, WY stops taking the tariff, and the colony pays 25% more and earns 25% less for the rest of the round. WY's consoles, vendors and ASRS on the colony shut down, its research records are wiped and no more WY staff can join. Needs WYC5 or above.
 cmu-contracts-withdrawal-start = Begin corporate withdrawal
 cmu-contracts-withdrawal-locked = Withdrawal ordered. It cannot be called off.
 
@@ -96,7 +96,7 @@ cmu-contracts-announce-loan-forced = {$borrower} has missed three loan payments 
 cmu-contracts-announce-loan-called-paid = Weyland-Yutani has called in its loan. {$borrower} paid the ${$owed} balance.
 cmu-contracts-announce-loan-called-short = Weyland-Yutani has called in its loan. {$borrower} can't pay and now owes ${$owed}, all due next cycle.
 cmu-contracts-announce-withdrawal-started = Weyland-Yutani has begun withdrawing from the colony. Withdrawal in {$minutes} minutes. All outstanding loans will be called in.
-cmu-contracts-announce-withdrawal-done = Weyland-Yutani has withdrawn from the colony. All outstanding loans have been collected. Colony prices rise and payouts fall by {$percent}%.
+cmu-contracts-announce-withdrawal-done = Weyland-Yutani has withdrawn from the colony. All outstanding loans have been collected and its facilities have been shut down. Colony prices rise and payouts fall by {$percent}%.
 
 cmu-work-order-good-steel-ore = steel ore
 cmu-work-order-good-wood = wood
@@ -106,3 +106,6 @@ cmu-work-order-good-wheat = wheat
 cmu-work-order-good-cotton = cotton bolls
 cmu-work-order-good-salvage = grade 3 salvage
 cmu-work-order-good-salvage-rare = grade 5 salvage
+
+# Weyland-Yutani machines on the colony once the company has withdrawn.
+cmu-withdrawal-locked = Weyland-Yutani has withdrawn from the colony. This system has been shut down.

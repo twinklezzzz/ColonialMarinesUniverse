@@ -124,6 +124,7 @@ public sealed partial class ServerResearchDataTerminalSystem : SharedResearchDat
         SubscribeLocalEvent<PostGameMapLoad>(OnLoadingMaps);
         SubscribeLocalEvent<ResearchDataTerminalComponent, BoundUIOpenedEvent>(OnUiOpen);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
+        SubscribeLocalEvent<Content.Server.CMU14.CorporateRelations.CMUCorporateWithdrawnEvent>(OnCorporateWithdrawn);
         Subs.BuiEvents<ResearchDataTerminalComponent>(ResearchDataTerminalUI.Key, subs =>
         {
             subs.Event<ResearchDataTerminalAttemptUpgradeBuiMsg>(OnUpgradeAttempt);
@@ -158,6 +159,29 @@ public sealed partial class ServerResearchDataTerminalSystem : SharedResearchDat
     }
 
     protected override void OnResearchBalanceChanged(string faction) => UpdateFactionUI(faction);
+
+    /// <summary>The faction WY's own research terminals report to.</summary>
+    public const string CorporateFaction = "corporate";
+
+    // WY takes its research records with it when it leaves the colony.
+    private void OnCorporateWithdrawn(ref Content.Server.CMU14.CorporateRelations.CMUCorporateWithdrawnEvent args)
+    {
+        ClearHistory(CorporateFaction);
+    }
+
+    /// <summary>
+    ///     Wipes a faction's research records: its reports, picked contracts and last synthesis.
+    ///     What it has already been paid for stays counted, so nothing can be cashed in twice.
+    /// </summary>
+    public void ClearHistory(string faction)
+    {
+        var research = GetResearch(faction);
+        research.Reports.Clear();
+        research.PickedContracts.Clear();
+        research.LastPick = string.Empty;
+        research.LastPickName = string.Empty;
+        UpdateFactionUI(faction);
+    }
 
     protected override void OnClearanceChanged(string faction, int oldClearance, int newClearance) =>
         _wendigoUnlock.OnClearanceChanged(faction, oldClearance, newClearance);

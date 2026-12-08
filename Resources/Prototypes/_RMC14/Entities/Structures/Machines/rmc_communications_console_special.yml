@@ -42,6 +42,7 @@
   id: RMCOverwatchConsoleWeYa
   suffix: WeYu
   components:
+  - type: CMUWithdrawalLock # CMU14: shuts down when WY withdraws
   - type: OverwatchConsole
     canOrbitalBombardment: false
     group: WeYa

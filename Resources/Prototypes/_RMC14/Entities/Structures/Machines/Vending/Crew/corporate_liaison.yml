@@ -7,6 +7,7 @@
   description: A wardrobe containing all the clothes an executive would ever need.
   suffix: Corp
   components:
+  - type: CMUWithdrawalLock # CMU14: shuts down when WY withdraws
   - type: AccessReader
     access: [["AU14AccessCorporateWEYU"]] # TODO Add Access (Survivor, Trainee, All Executive & WeYa)
   - type: Sprite

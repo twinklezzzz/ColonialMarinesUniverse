@@ -106,6 +106,7 @@ public sealed partial class CMUCorporateRelationsSystem
     /// <summary>
     ///     WY pulls out: every loan is collected on the spot, work orders and rent end, WY stops
     ///     taking the tariff, and the colony pays more and earns less for the rest of the round.
+    ///     WY's machines on the colony lock, its job slots close and its research history is wiped.
     /// </summary>
     public void Withdraw()
     {
@@ -121,6 +122,10 @@ public sealed partial class CMUCorporateRelationsSystem
         _markets.ReportSetback(CompanyForce, WithdrawalShock, "Colonization", "cmu-markets-setback-withdrawal");
 
         Announce("cmu-contracts-announce-withdrawal-done", ("percent", (int) (WithdrawalPenalty * 100)));
+
+        // Its machines shut down, its job slots close and its research goes with it.
+        var ev = new CMUCorporateWithdrawnEvent();
+        RaiseLocalEvent(ref ev);
         UpdateAllUi();
     }
 }

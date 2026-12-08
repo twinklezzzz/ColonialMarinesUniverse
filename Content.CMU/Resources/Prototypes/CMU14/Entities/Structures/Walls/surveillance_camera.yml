@@ -105,6 +105,7 @@
   description: Used to access the various cameras on the colony.
   suffix: Colony, We-Yu
   components:
+  - type: CMUWithdrawalLock
   - type: Transform
     anchored: true
   - type: RMCCameraComputer
