@@ -2,7 +2,14 @@
 
 cmu-negotiation-title = Procurement
 cmu-negotiation-heading = Supplier Negotiation
-cmu-negotiation-instructions = Talk the supplier down from their list price. They have a price they won't go below and only so much patience. A fair offer gets a counter-offer and costs a little patience; a lowball offer insults them and costs more. Offer at or above their asking price, or accept it, to close. The closer you get to their limit, the more you earn. If they run out of patience, they walk away and you earn nothing.
+cmu-negotiation-instructions =
+    Talk the supplier down from their list price.
+    • They have a [color=#c9ffdc]floor[/color] they won't go below, and limited [color=#c9ffdc]patience[/color].
+    • A fair offer gets a counter-offer and costs a little patience.
+    • A lowball offer insults them and costs more.
+    • Offer at or above their asking price, or accept it, to close.
+    • The closer you get to their floor, the more you earn.
+    • Run out their patience and they walk: no pay.
 cmu-negotiation-tiers-section = Open talks
 cmu-negotiation-tier =
     {$name}, up to ${$reward}

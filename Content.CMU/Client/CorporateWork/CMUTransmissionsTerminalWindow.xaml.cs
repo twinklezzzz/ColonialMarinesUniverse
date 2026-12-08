@@ -25,6 +25,7 @@ public sealed partial class CMUTransmissionsTerminalWindow : DefaultWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         CrtLobbyTheme.ApplyWindow(this, useCrtTypography: true);
+        CMUTerminalLayout.FillBrief(BriefRows, Loc.GetString("cmu-transmissions-instructions"));
         CMUTerminalLayout.StylePanel(WorkPanel);
 
         UploadButton.OnPressed += _ => OnUpload?.Invoke();
@@ -39,18 +40,13 @@ public sealed partial class CMUTransmissionsTerminalWindow : DefaultWindow
         {
             var tier = state.Tiers[i];
             var index = i;
-            var button = new Button
-            {
-                Text = Loc.GetString(tier.TimeLimitSeconds is { } seconds ? "cmu-transmissions-tier-timed" : "cmu-transmissions-tier",
+            var button = CMUTerminalLayout.EntryButton(Loc.GetString(tier.TimeLimitSeconds is { } seconds ? "cmu-transmissions-tier-timed" : "cmu-transmissions-tier",
                     ("name", Loc.GetString(tier.Name)),
                     ("size", tier.Size),
                     ("buffer", tier.Buffer),
                     ("sequences", tier.Sequences),
                     ("seconds", tier.TimeLimitSeconds ?? 0),
-                    ("reward", tier.Reward)),
-                HorizontalExpand = true,
-                MinHeight = 34,
-            };
+                    ("reward", tier.Reward)));
             button.OnPressed += _ => OnStart?.Invoke(index);
             TierButtons.AddChild(button);
         }
@@ -62,10 +58,12 @@ public sealed partial class CMUTransmissionsTerminalWindow : DefaultWindow
         {
             var sequence = state.Sequences[i];
             var done = CMUTransmissionsRules.Contains(buffer, sequence);
-            SequenceRows.AddChild(CMUTerminalLayout.Row(new Label
+            // Rich text: the finished line carries a colour tag, which a plain label prints as-is.
+            SequenceRows.AddChild(CMUTerminalLayout.Row(new RichTextLabel
             {
                 Text = Loc.GetString(done ? "cmu-transmissions-target-done" : "cmu-transmissions-target",
                     ("codes", string.Join(" ", sequence.Select(Code)))),
+                HorizontalExpand = true,
             }, i));
         }
 

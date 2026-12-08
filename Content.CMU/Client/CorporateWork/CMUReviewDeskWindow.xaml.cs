@@ -45,23 +45,18 @@ public sealed partial class CMUReviewDeskWindow : DefaultWindow
         _state = state;
         Title = state.Title;
         HeadingLabel.Text = state.Heading;
-        InstructionsLabel.Text = state.Instructions;
+        CMUTerminalLayout.FillBrief(BriefRows, state.Instructions);
 
         TierButtons.RemoveAllChildren();
         for (var i = 0; i < state.Tiers.Count; i++)
         {
             var tier = state.Tiers[i];
             var index = i;
-            var button = new Button
-            {
-                Text = Loc.GetString("cmu-desk-tier",
-                    ("name", Loc.GetString(tier.Name)),
-                    ("items", tier.Items),
-                    ("rules", tier.Rules),
-                    ("reward", tier.Reward)),
-                HorizontalExpand = true,
-                MinHeight = 34,
-            };
+            var button = CMUTerminalLayout.EntryButton(Loc.GetString("cmu-desk-tier",
+                ("name", Loc.GetString(tier.Name)),
+                ("items", tier.Items),
+                ("rules", tier.Rules),
+                ("reward", tier.Reward)));
             button.OnPressed += _ => OnStart?.Invoke(index);
             TierButtons.AddChild(button);
         }
@@ -69,9 +64,7 @@ public sealed partial class CMUReviewDeskWindow : DefaultWindow
         RuleRows.RemoveAllChildren();
         for (var i = 0; i < state.Rules.Count; i++)
         {
-            var label = new RichTextLabel { HorizontalExpand = true };
-            label.SetMessage(state.Rules[i]);
-            RuleRows.AddChild(CMUTerminalLayout.Row(label, i));
+            RuleRows.AddChild(CMUTerminalLayout.Row(CMUTerminalLayout.Body(state.Rules[i]), i));
         }
 
         RebuildCards();
@@ -88,15 +81,13 @@ public sealed partial class CMUReviewDeskWindow : DefaultWindow
         {
             var item = _state.Items[i];
             var card = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, HorizontalExpand = true, SeparationOverride = 2 };
-            card.AddChild(new Label { Text = item.Title, StyleClasses = { "LabelHeading" } });
+            card.AddChild(new Label { Text = item.Title, StyleClasses = { "LabelHeading" }, Margin = new Thickness(0, 0, 0, 4) });
             foreach (var line in item.Lines)
             {
-                var label = new RichTextLabel { HorizontalExpand = true };
-                label.SetMessage(line);
-                card.AddChild(label);
+                card.AddChild(CMUTerminalLayout.Detail(line));
             }
 
-            var buttons = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6, Margin = new Thickness(0, 4, 0, 0) };
+            var buttons = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6, Margin = new Thickness(0, 8, 0, 0) };
             for (var o = 0; o < _state.Options.Count; o++)
             {
                 var itemIndex = i;
@@ -118,7 +109,7 @@ public sealed partial class CMUReviewDeskWindow : DefaultWindow
             }
 
             card.AddChild(buttons);
-            ItemCards.AddChild(CMUTerminalLayout.Row(card, i));
+            ItemCards.AddChild(CMUTerminalLayout.Card(card));
         }
 
         SubmitButton.Disabled = _state.ActiveTier == null;

@@ -17,7 +17,7 @@ public sealed partial class CMULogisticsTerminalWindow : DefaultWindow
     public event Action<int>? OnStart;
     public event Action<List<int>>? OnSubmit;
 
-    private readonly List<Button> _crateButtons = new();
+    private readonly List<ContainerButton> _crateButtons = new();
     private CMULogisticsTerminalBuiState? _state;
 
     public CMULogisticsTerminalWindow()
@@ -25,6 +25,7 @@ public sealed partial class CMULogisticsTerminalWindow : DefaultWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         CrtLobbyTheme.ApplyWindow(this, useCrtTypography: true);
+        CMUTerminalLayout.FillBrief(BriefRows, Loc.GetString("cmu-logistics-instructions"));
         CMUTerminalLayout.StylePanel(WorkPanel);
         SubmitButton.OnPressed += _ => OnSubmit?.Invoke(LoadedIndexes().ToList());
     }
@@ -39,15 +40,10 @@ public sealed partial class CMULogisticsTerminalWindow : DefaultWindow
         {
             var tier = state.Tiers[i];
             var index = i;
-            var button = new Button
-            {
-                Text = Loc.GetString("cmu-logistics-tier",
+            var button = CMUTerminalLayout.EntryButton(Loc.GetString("cmu-logistics-tier",
                     ("name", Loc.GetString(tier.Name)),
                     ("crates", tier.Crates),
-                    ("reward", tier.Reward)),
-                HorizontalExpand = true,
-                MinHeight = 34,
-            };
+                    ("reward", tier.Reward)));
             button.OnPressed += _ => OnStart?.Invoke(index);
             TierButtons.AddChild(button);
         }
@@ -60,18 +56,13 @@ public sealed partial class CMULogisticsTerminalWindow : DefaultWindow
         for (var i = 0; i < state.Crates.Count; i++)
         {
             var crate = state.Crates[i];
-            var button = new Button
-            {
-                Text = Loc.GetString("cmu-logistics-crate",
-                    ("item", Loc.GetString(crate.Item)),
-                    ("weight", crate.Weight),
-                    ("hazard", crate.Hazard),
-                    ("value", crate.Value)),
-                ToggleMode = true,
-                Pressed = sameCase && i < picks.Count && picks[i],
-                HorizontalExpand = true,
-                MinHeight = 34,
-            };
+            var button = CMUTerminalLayout.EntryButton(Loc.GetString("cmu-logistics-crate",
+                ("item", Loc.GetString(crate.Item)),
+                ("weight", crate.Weight),
+                ("hazard", crate.Hazard),
+                ("value", crate.Value)));
+            button.ToggleMode = true;
+            button.Pressed = sameCase && i < picks.Count && picks[i];
             button.OnToggled += _ => UpdateTotals();
             _crateButtons.Add(button);
             CrateRows.AddChild(button);

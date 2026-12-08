@@ -2,7 +2,11 @@
 
 cmu-logistics-title = Logistics
 cmu-logistics-heading = Outbound Shuttle Manifest
-cmu-logistics-instructions = Choose which crates go on the shuttle. Stay within its weight and hazard limits and ship as much value as you can. Loads under half the best possible value pay nothing.
+cmu-logistics-instructions =
+    Choose which crates go on the shuttle.
+    • Stay within the [color=#c9ffdc]weight[/color] and [color=#c9ffdc]hazard[/color] limits.
+    • Ship as much [color=#c9ffdc]value[/color] as you can.
+    • Loads under half the best possible value pay nothing.
 cmu-logistics-tiers-section = Open a manifest
 cmu-logistics-tier =
     {$name}, up to ${$reward}

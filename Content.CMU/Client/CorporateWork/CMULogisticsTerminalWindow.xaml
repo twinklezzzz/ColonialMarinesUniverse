@@ -2,20 +2,20 @@
     xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:Content.Client.CMU14.CorporateWork"
-    Title="{Loc cmu-logistics-title}" MinSize="720 520" SetSize="860 620">
+    Title="{Loc cmu-logistics-title}" MinSize="770 520" SetSize="910 740">
     <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="12" Margin="12">
         <!-- Brief, cases and status -->
-        <BoxContainer Orientation="Vertical" SetWidth="300" MinWidth="300" VerticalExpand="True" SeparationOverride="8">
+        <BoxContainer Orientation="Vertical" SetWidth="350" MinWidth="350" VerticalExpand="True" SeparationOverride="8">
             <Label Text="{Loc cmu-logistics-heading}" StyleClasses="LabelHeading" />
             <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
                 <!-- Wrapped in a box so the brief sits at the top instead of floating in the middle -->
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                    <RichTextLabel Text="{Loc cmu-logistics-instructions}" HorizontalExpand="True" />
+                    <BoxContainer Name="BriefRows" Access="Public" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" Margin="0 0 10 0" />
                 </BoxContainer>
             </ScrollContainer>
             <Label Text="{Loc cmu-logistics-tiers-section}" />
             <BoxContainer Name="TierButtons" Access="Public" Orientation="Vertical" SeparationOverride="6" />
-            <RichTextLabel Name="StatusLabel" Access="Public" HorizontalExpand="True" Margin="0 4 0 0" />
+            <RichTextLabel Name="StatusLabel" Access="Public" HorizontalExpand="True" Margin="0 4 0 0" StyleClasses="CrtTerminalBody" />
         </BoxContainer>
 
         <!-- The work itself -->

@@ -2,7 +2,11 @@
 
 cmu-audit-title = Records & Audit
 cmu-audit-heading = Expense Report Audit
-cmu-audit-instructions = Match every line of the submitted report to the ledger. Flag each line whose department or amount doesn't match, then submit. False flags cancel out correct ones.
+cmu-audit-instructions =
+    Check the submitted report against the ledger.
+    • [color=#c9ffdc]Flag[/color] every report line whose department or amount doesn't match.
+    • Then submit the audit.
+    • [color=#c9ffdc]False flags[/color] cancel out correct ones.
 cmu-audit-tiers-section = Open a case
 cmu-audit-tier =
     {$name}, up to ${$reward}

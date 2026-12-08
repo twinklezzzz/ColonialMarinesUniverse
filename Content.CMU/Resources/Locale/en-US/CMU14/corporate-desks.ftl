@@ -22,7 +22,11 @@ cmu-desk-cooldown = The terminal is still filing the last case.
 
 cmu-desk-claims-title = Claims Adjustment
 cmu-desk-claims-heading = Claims Adjuster
-cmu-desk-claims-instructions = Settle each claim under the policy rules in force. Pay out a claim only if it meets every rule; deny the rest. The Company prefers denials, but a wrongful denial costs as much as a wrongful payout. Rules not in force today don't count.
+cmu-desk-claims-instructions =
+    Settle each claim under the policy rules in force.
+    • [color=#c9ffdc]Pay out[/color] only if the claim meets every rule; [color=#c9ffdc]deny[/color] the rest.
+    • A wrongful denial costs as much as a wrongful payout.
+    • Rules not in force today don't count.
 cmu-desk-claims-option-pay = Pay out
 cmu-desk-claims-option-deny = Deny
 cmu-desk-claims-tier-minor = Minor claims
@@ -68,7 +72,12 @@ cmu-desk-claims-incident-10 = Smoke inhalation
 
 cmu-desk-comms-title = Communications Monitoring
 cmu-desk-comms-heading = Comms Monitoring
-cmu-desk-comms-instructions = Read each intercepted message. Flag it if it breaks any rule in force; let everything else through. Flagging harmless mail wastes Security's time, and every message you wrongly pass is a leak. Rules not in force today don't count.
+cmu-desk-comms-instructions =
+    Read each intercepted message.
+    • [color=#c9ffdc]Flag[/color] it if it breaks any rule in force; let the rest through.
+    • Flagging harmless mail wastes Security's time.
+    • Every message you wrongly pass is a leak.
+    • Rules not in force today don't count.
 cmu-desk-comms-option-pass = Let through
 cmu-desk-comms-option-flag = Flag
 cmu-desk-comms-tier-routine = Routine traffic
@@ -128,7 +137,11 @@ cmu-desk-comms-specimen-4 = the sealed crates from the science wing
 
 cmu-desk-hiring-title = Personnel Hiring
 cmu-desk-hiring-heading = Hiring Desk
-cmu-desk-hiring-instructions = Screen each applicant against the posting and the hiring rules in force. Hire only those who meet every rule; reject the rest. Check the employment history: nobody works two jobs at once. Rules not in force today don't count.
+cmu-desk-hiring-instructions =
+    Screen each applicant against the posting and the rules in force.
+    • [color=#c9ffdc]Hire[/color] only those who meet every rule; [color=#c9ffdc]reject[/color] the rest.
+    • Check the [color=#c9ffdc]employment history[/color]: nobody works two jobs at once.
+    • Rules not in force today don't count.
 cmu-desk-hiring-option-hire = Hire
 cmu-desk-hiring-option-reject = Reject
 cmu-desk-hiring-tier-junior = Junior posting
@@ -174,7 +187,11 @@ cmu-desk-hiring-employer-8 = Prodigy Corporation
 
 cmu-desk-clearance-title = Access Clearance
 cmu-desk-clearance-heading = Clearance Desk
-cmu-desk-clearance-instructions = Approve or deny each access request under the rules in force. Approve only requests that meet every rule. Compare the request against the personnel file: forged passes usually get the ID wrong. Rules not in force today don't count.
+cmu-desk-clearance-instructions =
+    Rule on each access request under the rules in force.
+    • [color=#c9ffdc]Approve[/color] only requests that meet every rule; [color=#c9ffdc]deny[/color] the rest.
+    • Compare each request with the [color=#c9ffdc]personnel file[/color]: forged passes usually get the ID wrong.
+    • Rules not in force today don't count.
 cmu-desk-clearance-option-approve = Approve
 cmu-desk-clearance-option-deny = Deny
 cmu-desk-clearance-tier-quiet = Quiet shift

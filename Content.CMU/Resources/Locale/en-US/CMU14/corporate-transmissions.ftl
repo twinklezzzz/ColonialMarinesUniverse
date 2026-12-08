@@ -2,7 +2,14 @@
 
 cmu-transmissions-title = Secure Transmissions
 cmu-transmissions-heading = Signal Intercept
-cmu-transmissions-instructions = Break into the intercepted signal by picking codes off the grid. Your first pick comes from the top row. After that, picks alternate between the column and the row of your last pick, and no code can be used twice. Every pick goes into the buffer. Each target sequence that ends up in the buffer, in order and unbroken, pays out. Upload early if the buffer has what you need.
+cmu-transmissions-instructions =
+    Break the signal by picking codes off the grid.
+    • Your [color=#c9ffdc]first pick[/color] comes from the top row.
+    • After that, picks [color=#c9ffdc]alternate[/color]: column of your last pick, then its row.
+    • No code can be used twice.
+    • Every pick goes into the [color=#c9ffdc]buffer[/color].
+    • Each target sequence in the buffer, in order and unbroken, pays out.
+    • Upload early once the buffer has what you need.
 cmu-transmissions-tiers-section = Intercept a signal
 cmu-transmissions-tier =
     {$name}, up to ${$reward}

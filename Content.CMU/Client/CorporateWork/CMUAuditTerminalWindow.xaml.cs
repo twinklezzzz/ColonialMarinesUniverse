@@ -17,7 +17,7 @@ public sealed partial class CMUAuditTerminalWindow : DefaultWindow
     public event Action<int>? OnStart;
     public event Action<List<int>>? OnSubmit;
 
-    private readonly List<Button> _reportButtons = new();
+    private readonly List<ContainerButton> _reportButtons = new();
     private CMUAuditTerminalBuiState? _state;
 
     public CMUAuditTerminalWindow()
@@ -25,6 +25,7 @@ public sealed partial class CMUAuditTerminalWindow : DefaultWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         CrtLobbyTheme.ApplyWindow(this, useCrtTypography: true);
+        CMUTerminalLayout.FillBrief(BriefRows, Loc.GetString("cmu-audit-instructions"));
         CMUTerminalLayout.StylePanel(WorkPanel);
 
         SubmitButton.OnPressed += _ =>
@@ -48,16 +49,11 @@ public sealed partial class CMUAuditTerminalWindow : DefaultWindow
         {
             var tier = state.Tiers[i];
             var index = i;
-            var button = new Button
-            {
-                Text = Loc.GetString("cmu-audit-tier",
-                    ("name", Loc.GetString(tier.Name)),
-                    ("rows", tier.Rows),
-                    ("errors", tier.Errors),
-                    ("reward", tier.Reward)),
-                HorizontalExpand = true,
-                MinHeight = 34,
-            };
+            var button = CMUTerminalLayout.EntryButton(Loc.GetString("cmu-audit-tier",
+                ("name", Loc.GetString(tier.Name)),
+                ("rows", tier.Rows),
+                ("errors", tier.Errors),
+                ("reward", tier.Reward)));
             button.OnPressed += _ => OnStart?.Invoke(index);
             TierButtons.AddChild(button);
         }
@@ -65,7 +61,7 @@ public sealed partial class CMUAuditTerminalWindow : DefaultWindow
         LedgerRows.RemoveAllChildren();
         for (var i = 0; i < state.Ledger.Count; i++)
         {
-            LedgerRows.AddChild(CMUTerminalLayout.Row(new Label { Text = FormatEntry(state.Ledger[i]) }, i));
+            LedgerRows.AddChild(CMUTerminalLayout.Row(CMUTerminalLayout.Entry(FormatEntry(state.Ledger[i])), i));
         }
 
         // Another player opening the terminal re-sends the same case; keep this player's flags.
@@ -75,15 +71,10 @@ public sealed partial class CMUAuditTerminalWindow : DefaultWindow
         _reportButtons.Clear();
         for (var i = 0; i < state.Report.Count; i++)
         {
-            var button = new Button
-            {
-                Text = FormatEntry(state.Report[i]),
-                ToggleMode = true,
-                Pressed = sameCase && i < flags.Count && flags[i],
-                HorizontalExpand = true,
-                MinHeight = 32,
-                ToolTip = Loc.GetString("cmu-audit-flag-tooltip"),
-            };
+            var button = CMUTerminalLayout.EntryButton(FormatEntry(state.Report[i]));
+            button.ToggleMode = true;
+            button.Pressed = sameCase && i < flags.Count && flags[i];
+            button.ToolTip = Loc.GetString("cmu-audit-flag-tooltip");
             _reportButtons.Add(button);
             ReportRows.AddChild(button);
         }

@@ -31,6 +31,7 @@ public sealed partial class CMUNegotiationTerminalWindow : DefaultWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         CrtLobbyTheme.ApplyWindow(this, useCrtTypography: true);
+        CMUTerminalLayout.FillBrief(BriefRows, Loc.GetString("cmu-negotiation-instructions"));
         CMUTerminalLayout.StylePanel(WorkPanel);
 
         OfferButton.OnPressed += _ => OnOffer?.Invoke(_offer);
@@ -69,13 +70,8 @@ public sealed partial class CMUNegotiationTerminalWindow : DefaultWindow
         {
             var tier = state.Tiers[i];
             var index = i;
-            var button = new Button
-            {
-                Text = Loc.GetString("cmu-negotiation-tier",
-                    ("name", Loc.GetString(tier.Name)), ("patience", tier.Patience), ("reward", tier.Reward)),
-                HorizontalExpand = true,
-                MinHeight = 34,
-            };
+            var button = CMUTerminalLayout.EntryButton(Loc.GetString("cmu-negotiation-tier",
+                ("name", Loc.GetString(tier.Name)), ("patience", tier.Patience), ("reward", tier.Reward)));
             button.OnPressed += _ => OnStart?.Invoke(index);
             TierButtons.AddChild(button);
         }
@@ -92,18 +88,16 @@ public sealed partial class CMUNegotiationTerminalWindow : DefaultWindow
                 Loc.GetString("cmu-negotiation-row-patience", ("patience", state.Patience)),
             };
             for (var i = 0; i < rows.Length; i++)
-                DealRows.AddChild(CMUTerminalLayout.Row(new Label { Text = rows[i] }, i));
+                DealRows.AddChild(CMUTerminalLayout.Row(CMUTerminalLayout.Detail(rows[i]), i));
         }
 
         LogRows.RemoveAllChildren();
         for (var i = 0; i < state.Log.Count; i++)
         {
             var exchange = state.Log[i];
-            LogRows.AddChild(CMUTerminalLayout.Row(new Label
-            {
-                Text = Loc.GetString($"cmu-negotiation-reply-{exchange.Reply.ToString().ToLowerInvariant()}",
-                    ("offer", exchange.Offer), ("ask", exchange.Ask)),
-            }, i));
+            LogRows.AddChild(CMUTerminalLayout.Row(CMUTerminalLayout.Body(
+                Loc.GetString($"cmu-negotiation-reply-{exchange.Reply.ToString().ToLowerInvariant()}",
+                    ("offer", exchange.Offer), ("ask", exchange.Ask))), i));
         }
 
         UpdateOffer();

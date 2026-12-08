@@ -199,6 +199,16 @@ namespace Content.Client.Stylesheets
         /// </summary>
         public const string StyleClassCrtChatText = "CrtChatText";
 
+        // CMU14 Begin
+        /// <summary>
+        ///     Prose on a work terminal: briefs, rules, case details and logs. The OSD face is
+        ///     all-caps and tight, which suits labels but turns a paragraph into a wall; this is
+        ///     the chat terminal face instead, with the same character and the case kept. It does
+        ///     not follow the readable-chat option, which is for conversation only.
+        /// </summary>
+        public const string StyleClassCrtTerminalBody = "CrtTerminalBody";
+        // CMU14 End
+
         /// <summary>Announcement body. Two points up from <see cref="StyleClassCrtChatText"/>.</summary>
         public const string StyleClassCrtChatAnnouncementText = "CrtChatAnnouncementText";
 
@@ -809,6 +819,7 @@ namespace Content.Client.Stylesheets
                 ? GetCrtChatFont(resCache, ChatCrtFontSize + 2)
                 : resCache.NotoStack(size: ChatReadableFontSize + 2);
             var crtServerInfoFont = useCrtUi ? uavOsdServerInfo : notoSans12;
+            var crtTerminalBodyFont = useCrtUi ? GetCrtChatFont(resCache, ChatCrtFontSizeBase) : notoSans12; // CMU14
             // Sized to leave room for the job line underneath without crowding the sprite beside it.
             var crtCharacterSummaryFont = useCrtUi ? GetCrtFont(resCache, 9) : notoSans12;
             var crtButtonLabelFont = useCrtUi ? uavOsdBold14 : notoSans12;
@@ -2102,6 +2113,16 @@ namespace Content.Client.Stylesheets
                 Element<RichTextLabel>().Class(StyleClassCrtServerInfoText)
                     .Prop("font", crtServerInfoFont)
                     .Prop(nameof(RichTextLabel.LineHeightScale), 1.35f),
+
+                // CMU14 Begin
+                Element<RichTextLabel>().Class(StyleClassCrtTerminalBody)
+                    .Prop("font", crtTerminalBodyFont)
+                    .Prop(nameof(RichTextLabel.LineHeightScale), useCrtUi ? 1.3f : 1.1f),
+
+                Element<Label>().Class(StyleClassCrtTerminalBody)
+                    .Prop(Label.StylePropertyFont, crtTerminalBodyFont)
+                    .Prop(Label.StylePropertyFontColor, crtTextColor),
+                // CMU14 End
 
                 Element<ItemList>().Class(StyleClassCrtItemList)
                     .Prop(ItemList.StylePropertyBackground, crtItemListBackground)

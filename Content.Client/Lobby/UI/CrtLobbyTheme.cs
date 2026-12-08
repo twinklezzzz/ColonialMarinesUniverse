@@ -146,7 +146,8 @@ internal static class CrtLobbyTheme
             case RichTextLabel richText when useCrtTypography:
                 // Controls that already carry a more specific CRT rich-text class style themselves.
                 if (!richText.HasStyleClass(StyleNano.StyleClassCrtServerInfoText) &&
-                    !richText.HasStyleClass(StyleNano.StyleClassCrtCharacterSummary))
+                    !richText.HasStyleClass(StyleNano.StyleClassCrtCharacterSummary) &&
+                    !richText.HasStyleClass(StyleNano.StyleClassCrtTerminalBody)) // CMU14
                     AddClass(richText, StyleNano.StyleClassCrtRichText);
                 break;
             case LineEdit lineEdit:
@@ -209,7 +210,8 @@ internal static class CrtLobbyTheme
 
     private static void ApplyLabel(Label label)
     {
-        if (label.HasStyleClass(StyleNano.StyleClassCrtButtonLabel) ||
+        if (label.HasStyleClass(StyleNano.StyleClassCrtTerminalBody) || // CMU14
+            label.HasStyleClass(StyleNano.StyleClassCrtButtonLabel) ||
             label.HasStyleClass(StyleNano.StyleClassCrtText) ||
             label.HasStyleClass(StyleNano.StyleClassCrtDimText) ||
             label.HasStyleClass(StyleNano.StyleClassCrtHeading) ||
