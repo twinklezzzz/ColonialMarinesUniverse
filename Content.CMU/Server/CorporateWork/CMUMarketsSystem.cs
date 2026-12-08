@@ -71,7 +71,8 @@ public sealed partial class CMUMarketsSystem : EntitySystem
     private const float MeanReversion = 0.05f;
     private const float StepNoise = 0.15f;
     private const float MinPriceFactor = 0.4f;
-    private const float MaxPriceFactor = 2.5f;
+    // High enough that a strong corporate round keeps climbing instead of pinning at the ceiling.
+    private const float MaxPriceFactor = 25f;
 
     private readonly Dictionary<string, Market> _markets = new();
     private readonly List<NewsItem> _news = new();

@@ -547,4 +547,26 @@ public sealed class CMUMarketsTest
 
         await pair.CleanReturnAsync();
     }
+
+    // A strong corporate round keeps lifting the company stock well past the old 2.5x ceiling.
+    [Test]
+    public async Task CompanyStockHasRoomToClimb()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        await server.WaitAssertion(() =>
+        {
+            server.EntMan.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent());
+            var markets = server.System<CMUMarketsSystem>();
+            const string stock = "CMUStockWeylandYutani";
+            var basePrice = server.ProtoMan.Index<CMUMarketCommodityPrototype>(stock).BasePrice;
+
+            Assert.That(markets.GetPrice(stock), Is.Not.Null);
+            for (var i = 0; i < 60; i++)
+                markets.Shock(stock, 0.05f);
+
+            Assert.That(markets.GetPrice(stock)!.Value, Is.GreaterThan(basePrice * 5f));
+        });
+        await pair.CleanReturnAsync();
+    }
 }
